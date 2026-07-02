@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라임프렌즈 쇼츠 스튜디오 — 처음 써도 쉬운 사용 가이드</title>
+<style>
+  :root{
+    --green:#1f7a4d;
+    --green-dark:#14532d;
+    --green-light:#e8f5ee;
+    --purple:#5b4fe0;
+    --purple-light:#eeecfd;
+    --ink:#1c2027;
+    --sub:#5b6472;
+    --border:#e4e7ec;
+    --bg:#f6f7fa;
+    --card:#ffffff;
+    --warn-bg:#fff7e6;
+    --warn-bd:#f0c36d;
+    --tip-bg:#eef6ff;
+    --tip-bd:#8ec1ff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  a{color:var(--purple);}
+
+  /* ---------- Header ---------- */
+  header.hero{
+    background:linear-gradient(135deg,var(--green-dark),var(--green) 60%,var(--purple));
+    color:#fff;
+    padding:56px 20px 64px;
+    text-align:center;
+  }
+  header.hero .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.35);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:13px;
+    letter-spacing:.02em;
+    margin-bottom:18px;
+  }
+  header.hero h1{
+    font-size:clamp(26px,4vw,40px);
+    margin:0 0 14px;
+    font-weight:800;
+  }
+  header.hero p{
+    font-size:16px;
+    color:rgba(255,255,255,.9);
+    max-width:640px;
+    margin:0 auto;
+  }
+  header.hero .flow{
+    margin-top:32px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    font-size:13px;
+  }
+  header.hero .flow span{
+    background:rgba(255,255,255,.12);
+    padding:7px 12px;
+    border-radius:8px;
+    white-space:nowrap;
+  }
+  header.hero .flow .arrow{background:none;padding:7px 2px;opacity:.7;}
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    max-width:920px;
+    margin:-34px auto 0;
+    padding:0 20px 80px;
+  }
+  nav.toc{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px 26px;
+    box-shadow:0 10px 30px rgba(20,30,25,.08);
+    margin-bottom:36px;
+  }
+  nav.toc h2{
+    font-size:15px;
+    margin:0 0 12px;
+    color:var(--sub);
+    font-weight:700;
+  }
+  nav.toc ol{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:6px 18px;
+  }
+  nav.toc li a{
+    text-decoration:none;
+    color:var(--ink);
+    font-size:14px;
+    display:flex;
+    gap:8px;
+    padding:6px 4px;
+    border-radius:8px;
+  }
+  nav.toc li a:hover{background:var(--green-light);color:var(--green-dark);}
+  nav.toc li a .n{
+    color:var(--green);
+    font-weight:800;
+    min-width:20px;
+  }
+
+  section.step{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:32px 30px;
+    margin-bottom:26px;
+    box-shadow:0 4px 16px rgba(20,30,25,.05);
+    scroll-margin-top:20px;
+  }
+  section.step > .step-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  section.step .num{
+    flex:0 0 auto;
+    width:40px;height:40px;
+    border-radius:12px;
+    background:var(--green);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;
+    font-size:17px;
+  }
+  section.step h2{
+    margin:0;
+    font-size:21px;
+    font-weight:800;
+  }
+  section.step h2 small{
+    display:block;
+    font-size:13px;
+    font-weight:500;
+    color:var(--sub);
+    margin-top:3px;
+  }
+  section.step .body{
+    margin-top:18px;
+  }
+  section.step p{margin:0 0 12px;color:#333;}
+  section.step ul, section.step ol.steps{
+    margin:0 0 14px;
+    padding-left:22px;
+  }
+  section.step li{margin-bottom:6px;}
+
+  figure.shot{
+    margin:18px 0;
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    background:#0e1512;
+  }
+  figure.shot img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  figure.shot figcaption{
+    background:#f0f2f5;
+    color:var(--sub);
+    font-size:13px;
+    padding:10px 16px;
+    border-top:1px solid var(--border);
+  }
+
+  .grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:640px){ .grid2{grid-template-columns:1fr;} }
+
+  table.field{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0 18px;
+    font-size:14px;
+  }
+  table.field th, table.field td{
+    border:1px solid var(--border);
+    padding:9px 12px;
+    text-align:left;
+    vertical-align:top;
+  }
+  table.field th{
+    background:var(--green-light);
+    color:var(--green-dark);
+    width:26%;
+    font-weight:700;
+  }
+
+  .btn-tag{
+    display:inline-block;
+    background:var(--green-light);
+    color:var(--green-dark);
+    border:1px solid #bfe3cd;
+    border-radius:8px;
+    padding:3px 10px;
+    font-size:13px;
+    font-weight:700;
+    font-family:inherit;
+  }
+  .kbd{
+    background:#eef0f3;
+    border:1px solid #d6dae0;
+    border-bottom-width:2px;
+    border-radius:6px;
+    padding:2px 8px;
+    font-family:"Consolas","Menlo",monospace;
+    font-size:13px;
+  }
+
+  .callout{
+    border-radius:12px;
+    padding:14px 16px;
+    margin:14px 0;
+    font-size:14.5px;
+  }
+  .callout.tip{background:var(--tip-bg);border:1px solid var(--tip-bd);}
+  .callout.warn{background:var(--warn-bg);border:1px solid var(--warn-bd);}
+  .callout .title{font-weight:800;margin-bottom:4px;display:block;}
+
+  pre.code{
+    background:#12181f;
+    color:#d7f0e0;
+    padding:16px 18px;
+    border-radius:12px;
+    overflow-x:auto;
+    font-size:13.5px;
+    line-height:1.6;
+    margin:14px 0;
+  }
+
+  .flow-diagram{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    margin:16px 0;
+  }
+  .flow-diagram .box{
+    background:var(--purple-light);
+    color:var(--purple);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:13.5px;
+    font-weight:700;
+  }
+  .flow-diagram .sep{color:#b7bcc4;font-weight:700;}
+
+  details.faq{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    background:#fbfbfc;
+  }
+  details.faq summary{
+    cursor:pointer;
+    font-weight:700;
+    list-style:none;
+  }
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary::before{
+    content:"❓ ";
+  }
+  details.faq[open] summary::before{content:"✅ ";}
+  details.faq p{margin-top:10px;color:var(--sub);}
+
+  .glossary dt{font-weight:800;color:var(--green-dark);margin-top:12px;}
+  .glossary dd{margin:2px 0 0;color:var(--sub);}
+
+  footer{
+    text-align:center;
+    color:var(--sub);
+    font-size:13px;
+    padding:20px;
+  }
+
+  .top-link{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:var(--green);
+    color:#fff;
+    width:44px;height:44px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    text-decoration:none;
+    box-shadow:0 6px 18px rgba(20,30,25,.25);
+    font-size:18px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">라임프렌즈 쇼츠 스튜디오</span>
+  <h1>이 화면만 따라오면<br>누구나 쇼츠 영상을 만들 수 있어요</h1>
+  <p>코딩을 몰라도 괜찮아요. 실제 화면 캡처를 보면서, 어떤 칸에 무엇을 적고 어떤 버튼을 누르면 되는지 순서대로 설명합니다.</p>
+  <div class="flow">
+    <span>① 주제 입력</span><span class="arrow">→</span>
+    <span>② 장면 편집</span><span class="arrow">→</span>
+    <span>③ 이미지 업로드</span><span class="arrow">→</span>
+    <span>④ TTS(음성) 생성</span><span class="arrow">→</span>
+    <span>⑤ 미리보기</span><span class="arrow">→</span>
+    <span>⑥ 렌더(완성)</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc" id="top">
+    <h2>목차 — 클릭하면 해당 설명으로 이동합니다</h2>
+    <ol>
+      <li><a href="#start"><span class="n">00</span> 시작하기 전에 (스튜디오 켜기)</a></li>
+      <li><a href="#step1"><span class="n">01</span> 기본 정보 입력하기</a></li>
+      <li><a href="#step2"><span class="n">02</span> 프로젝트 이름 정하기</a></li>
+      <li><a href="#step3"><span class="n">03</span> 장면(6개) 대본 만들기</a></li>
+      <li><a href="#step4"><span class="n">04</span> 배경 이미지 넣기</a></li>
+      <li><a href="#step5"><span class="n">05</span> 실행 버튼 살펴보기</a></li>
+      <li><a href="#step6"><span class="n">06</span> 진행 상황 로그 읽는 법</a></li>
+      <li><a href="#step7"><span class="n">07</span> 미리보기 화면 확인하기</a></li>
+      <li><a href="#step8"><span class="n">08</span> 완성 영상 확인하기</a></li>
+      <li><a href="#summary"><span class="n">09</span> 전체 순서 한눈에 보기</a></li>
+      <li><a href="#faq"><span class="n">10</span> 자주 묻는 질문</a></li>
+      <li><a href="#glossary"><span class="n">11</span> 처음 보는 용어 설명</a></li>
+    </ol>
+  </nav>
+
+  <!-- 00 시작하기 -->
+  <section class="step" id="start">
+    <div class="step-head">
+      <div class="num">00</div>
+      <h2>시작하기 전에 — 스튜디오 켜기
+        <small>내 컴퓨터에서 프로그램을 실행하는 방법이에요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p>스튜디오는 내 컴퓨터 안에서 돌아가는 <b>나만의 작은 웹사이트</b>예요. 인터넷에 올라가 있는 게 아니라, 컴퓨터를 켜고 아래 순서대로 실행해야 화면이 나타납니다.</p>
+      <ol class="steps">
+        <li><b>studio 폴더</b>를 찾아 그 안에서 검은 화면(터미널/PowerShell)을 엽니다.</li>
+        <li>아래 명령을 <b>한 줄씩</b> 입력하고 Enter를 누릅니다. (처음 한 번만 필요해요)</li>
+      </ol>
+<pre class="code">cd studio
+npm install
+npm run dev</pre>
+      <p>화면에 <span class="kbd">Limefriends Shorts Studio → http://localhost:3100</span> 라는 글자가 보이면 성공입니다.</p>
+      <div class="callout tip">
+        <span class="title">💡 팁</span>
+        브라우저는 자동으로 열리지 않아요. 크롬(Chrome)이나 엣지(Edge)를 열고 주소창에 <span class="kbd">localhost:3100</span> 을 직접 입력하세요.
+      </div>
+      <div class="callout warn">
+        <span class="title">⚠️ 주의</span>
+        검은 화면(터미널)을 <b>닫으면 스튜디오도 함께 꺼집니다.</b> 작업하는 동안에는 그 창을 그대로 켜 두세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="step" id="step1">
+    <div class="step-head">
+      <div class="num">01</div>
+      <h2>기본 정보 입력하기
+        <small>"어떤 영상을 만들고 싶은지" 알려주는 첫 화면이에요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p>주소창에 <span class="kbd">localhost:3100</span> 을 입력하면 아래와 같은 화면이 나옵니다. 맨 위 <b>"1. 새 영상 기본 정보"</b> 칸부터 채워주세요.</p>
+      <figure class="shot">
+        <img src="guide-images/step1-basic-info.png" alt="스튜디오 첫 화면 - 기본 정보와 장면 대본 입력 화면">
+        <figcaption>실제 화면: 주제 · 대상 시청자 · 핵심 메시지 · 톤을 입력하는 첫 번째 영역</figcaption>
+      </figure>
+      <table class="field">
+        <tr><th>주제</th><td>영상이 다루는 핵심 소재예요. 예) <i>SNS 쇼츠 자동 생성</i></td></tr>
+        <tr><th>대상 시청자</th><td>누구에게 보여줄 영상인지 적어요. 예) <i>개인 SNS 사업자</i></td></tr>
+        <tr><th>핵심 메시지</th><td>시청자에게 꼭 전달하고 싶은 한 문장. 예) <i>계정 인증만 하시면 생성은 라임프렌즈가 책임집니다.</i></td></tr>
+        <tr><th>톤</th><td>영상의 말투 느낌을 고릅니다. <b>빠른 설명(기본)</b> 은 짧고 경쾌하게, 다른 옵션은 더 차분하게 진행돼요.</td></tr>
+      </table>
+      <p>다 채웠다면 아래 두 버튼 중 하나를 누릅니다.</p>
+      <ul>
+        <li><span class="btn-tag">장면 추천 + 폴더명 제안</span> — 입력한 내용을 바탕으로 AI가 6개 장면의 문구를 자동으로 만들어줍니다. (가장 편한 방법)</li>
+        <li><span class="btn-tag">기본 장면만 불러오기</span> — AI 없이 기본 틀만 불러와서 내가 직접 문구를 채우고 싶을 때 사용해요.</li>
+      </ul>
+      <div class="callout tip">
+        <span class="title">💡 팁</span>
+        화면에 <b>"OpenAI 연결됨 — 장면 추천 시 AI가 주제별 문구를 생성합니다."</b> 라는 초록색 문구가 보이면, AI 추천 기능을 바로 쓸 수 있다는 뜻이에요. 이 문구가 없어도 걱정하지 마세요 — 미리 준비된 기본 문구가 대신 채워집니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="step" id="step2">
+    <div class="step-head">
+      <div class="num">02</div>
+      <h2>프로젝트 이름 정하기
+        <small>내 영상 작업물을 저장할 "폴더 이름"과 "제목"이에요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p>같은 화면의 <b>"2. 프로젝트 설정"</b> 부분입니다. 위 단계에서 <span class="btn-tag">장면 추천</span> 버튼을 눌렀다면 이미 자동으로 채워져 있을 거예요. 필요하면 자유롭게 바꿔도 됩니다.</p>
+      <table class="field">
+        <tr><th>폴더명 (프로젝트 ID)</th><td>영어/숫자로 된 저장 폴더 이름. 예) <span class="kbd">012-sns</span></td></tr>
+        <tr><th>영상 제목</th><td>사람이 알아보기 쉬운 제목. 예) <i>SNS 쇼츠 자동 생성</i></td></tr>
+      </table>
+      <p>모든 작업물은 <span class="kbd">shorts-pipeline/03_hyperframes/[프로젝트ID]/</span> 폴더 안에 자동으로 저장됩니다. 이 값은 나중에 다시 찾아 수정할 때 필요하니 기억해두면 좋아요.</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="step" id="step3">
+    <div class="step-head">
+      <div class="num">03</div>
+      <h2>장면(6개) 대본 만들기
+        <small>쇼츠 영상은 6개의 짧은 장면으로 구성돼요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p>화면을 아래로 내리면 <b>"3. 장면 구성 (6개)"</b> 영역이 나옵니다. 여기서 영상에 나올 자막과 내레이션(음성으로 읽어줄 문장)을 채워요.</p>
+
+      <p><b>먼저 전체 대본을 한 번에 확인하는 방법</b> — 화면 위쪽의 큰 입력창(<span class="kbd">TTS 대본 전체 narration-ko.txt</span>)에 6개 문장이 한 줄씩 나열돼 있어요. 여기서 문장을 통째로 수정한 뒤 아래 버튼을 누르면 편리합니다.</p>
+      <ul>
+        <li><span class="btn-tag">파일에서 불러오기</span> — 미리 써둔 텍스트 파일을 불러옵니다.</li>
+        <li><span class="btn-tag">장면에서 가져오기</span> — 아래 장면 카드에 입력된 내레이션을 모아 이 큰 창에 다시 채웁니다.</li>
+        <li><span class="btn-tag">장면에 반영</span> — 이 큰 창에서 수정한 문장을 아래 6개 장면 카드에 나눠 넣습니다.</li>
+        <li><span class="btn-tag">대본 저장</span> — 지금까지 수정한 대본을 저장합니다.</li>
+      </ul>
+
+      <p>그 아래로는 <b>장면 1~6 카드</b>가 이어집니다. 각 카드마다 채우는 항목은 같아요.</p>
+      <figure class="shot">
+        <img src="guide-images/step2-scene-detail.png" alt="장면 4,5,6 카드의 입력 항목들">
+        <figcaption>실제 화면: 장면 4(대상 고객) · 장면 5(신뢰 구축) · 장면 6(콜 투 액션) 카드</figcaption>
+      </figure>
+      <table class="field">
+        <tr><th>eyebrow</th><td>제목 위에 작게 뜨는 태그 문구. 예) <i>우리의 고객</i></td></tr>
+        <tr><th>source</th><td>출처/브랜드 표기. 보통 <i>Limefriends</i> 그대로 둡니다.</td></tr>
+        <tr><th>title</th><td>화면에 크게 보이는 제목. 줄바꿈해서 2줄로 쓸 수 있어요.</td></tr>
+        <tr><th>subtitle</th><td>제목 아래 작은 보조 문구.</td></tr>
+        <tr><th>narration (TTS)</th><td>실제로 음성으로 읽힐 문장이에요. 옆에 글자 수가 표시되니 너무 길지 않게(1개 장면당 2문장, 45~65자 정도) 써주세요.</td></tr>
+        <tr><th>텍스트 위치</th><td>이 장면에서 글자가 화면 어디에 놓일지 정합니다. 보통은 <b>자동(씬 번호 기준)</b> 그대로 두면 알아서 예쁘게 배치돼요.</td></tr>
+      </table>
+      <p>6개 장면을 모두 확인했다면 맨 아래 초록색 <span class="btn-tag">프로젝트 생성 / 저장</span> 버튼을 눌러주세요. 이 버튼을 눌러야 지금까지 입력한 내용이 실제로 저장됩니다.</p>
+      <div class="callout warn">
+        <span class="title">⚠️ 주의</span>
+        문구를 고친 뒤 저장 버튼을 누르지 않으면 다음 단계로 넘어갔을 때 변경 내용이 사라질 수 있어요. 무언가 수정했다면 습관처럼 저장 버튼을 눌러주세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="step" id="step4">
+    <div class="step-head">
+      <div class="num">04</div>
+      <h2>배경 이미지 넣기
+        <small>영상 뒤에 깔릴 그림/사진을 준비하는 단계예요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p><b>"4. 이미지 업로드"</b> 영역입니다. 세로 영상(1080×1920 크기)에 맞는 이미지 8장을 넣는 칸이 준비돼 있어요. <span class="kbd">0.png</span>는 맨 처음 나오는 브랜딩(로고) 화면이고, <span class="kbd">1~6.png</span>는 장면 1~6의 배경입니다.</p>
+      <figure class="shot">
+        <img src="guide-images/step3-image-upload.png" alt="이미지 업로드 그리드와 Higgsfield AI 이미지 생성 버튼">
+        <figcaption>실제 화면: 0~7번 슬롯에 이미지를 직접 올리거나, AI가 자동으로 채워줍니다</figcaption>
+      </figure>
+      <p>이미지를 준비하는 방법은 두 가지예요.</p>
+      <div class="grid2">
+        <div>
+          <b>방법 A. 직접 업로드</b>
+          <p>각 칸 아래 <span class="btn-tag">파일 선택</span> 버튼을 눌러 내 컴퓨터에 있는 사진을 하나씩 올립니다. 이미 준비된 사진이 있다면 이 방법이 가장 빠릅니다.</p>
+        </div>
+        <div>
+          <b>방법 B. AI가 자동으로 만들기</b>
+          <p><span class="btn-tag">Higgsfield 생성</span> / <span class="btn-tag">Higgsfield 영상 배경 생성</span> 버튼을 누르면, 앞서 입력한 장면 문구를 바탕으로 AI가 어울리는 이미지(또는 짧은 영상)를 자동으로 만들어 채워줍니다.</p>
+        </div>
+      </div>
+      <div class="callout tip">
+        <span class="title">💡 팁</span>
+        화면 위쪽에 <span class="kbd">Higgsfield 생성 중...</span> 이라는 초록 배지가 보이면 지금 AI가 이미지를 만들고 있는 중이라는 뜻이에요. 장면마다 시간이 좀 걸릴 수 있으니(최대 몇 분), 완료될 때까지 기다려주세요.
+      </div>
+      <div class="callout warn">
+        <span class="title">⚠️ 주의</span>
+        이미지 배경과 AI 영상 배경은 동시에 쓸 수 없어요. 영상 배경을 만들면 이미지는 예비용으로만 남습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="step" id="step5">
+    <div class="step-head">
+      <div class="num">05</div>
+      <h2>실행 버튼 살펴보기
+        <small>목소리를 입히고, 검사하고, 영상으로 완성하는 마지막 단계예요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p>가장 아래 <b>"5. 실행"</b> 영역에 여러 개의 버튼이 나란히 있어요. 위에서부터 순서대로 눌러가면 됩니다.</p>
+      <figure class="shot">
+        <img src="guide-images/step4-run-log-higgsfield.png" alt="실행 버튼 모음: TTS 생성, 보이스 생성, 검수, 미리보기, MP4 렌더">
+        <figcaption>실제 화면: 실행 버튼들과 아래쪽에 진행 상황을 알려주는 검은 로그 창</figcaption>
+      </figure>
+      <table class="field">
+        <tr><th>TTS 생성 (빠름)</th><td>대본을 밝고 경쾌한 목소리로 읽어줍니다. 쇼츠 영상에 가장 잘 어울리는 기본 선택지예요.</td></tr>
+        <tr><th>TTS 생성 (차분)</th><td>더 느리고 신뢰감 있는 톤으로 읽어줍니다. 진지한 주제에 어울려요.</td></tr>
+        <tr><th>ElevenLabs / Typecast 보이스 생성</th><td>더 자연스러운 유료 음성 서비스로 목소리를 만듭니다. (별도 설정이 되어 있을 때 사용)</td></tr>
+        <tr><th>검수 (check)</th><td>렌더(완성)하기 전에 오류가 없는지 자동으로 점검해줍니다.</td></tr>
+        <tr><th>미리보기 (dev)</th><td>완성 전 영상을 눈으로 미리 확인할 수 있는 별도 화면을 엽니다.</td></tr>
+        <tr><th>MP4 렌더</th><td>지금까지 만든 모든 내용(자막·이미지·음성)을 하나의 진짜 영상 파일(mp4)로 합칩니다.</td></tr>
+      </table>
+      <div class="callout tip">
+        <span class="title">💡 추천 순서</span>
+        <b>이미지/배경 준비 → TTS(음성) 생성 → 검수 → 미리보기(선택) → MP4 렌더</b> 순서로 누르면 실수 없이 진행할 수 있어요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="step" id="step6">
+    <div class="step-head">
+      <div class="num">06</div>
+      <h2>진행 상황 로그 읽는 법
+        <small>버튼을 누르면 검은 화면에 영어/기호가 잔뜩 나와요 — 겁먹지 않아도 돼요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p>버튼을 누르면 실행 버튼 바로 아래 <b>검은색 로그 창</b>에 진행 상황이 실시간으로 출력됩니다. 전부 이해할 필요는 없고, 아래 표시만 확인하면 충분해요.</p>
+      <figure class="shot">
+        <img src="guide-images/step6-run-log-tts.png" alt="Typecast 음성 생성이 완료된 로그 화면 예시">
+        <figcaption>예시: 음성(TTS) 생성이 끝나면 "완료" 문구와 함께 결과 파일 경로가 표시됩니다</figcaption>
+      </figure>
+      <ul>
+        <li><b>✓ 완료</b> — 해당 작업이 성공적으로 끝났다는 뜻이에요. 다음 버튼으로 넘어가면 됩니다.</li>
+        <li>퍼센트(%)와 진행 막대 — MP4 렌더처럼 시간이 걸리는 작업의 진행률을 보여줍니다. 끝까지 기다려주세요.</li>
+      </ul>
+      <figure class="shot">
+        <img src="guide-images/step9-render-complete.png" alt="MP4 렌더가 100% 완료된 로그와 다운로드 링크">
+        <figcaption>예시: MP4 렌더가 끝나면 "100% Render complete" 와 함께 파일 링크(예: 013-sns-shorts-v1.mp4)가 나타납니다</figcaption>
+      </figure>
+      <div class="callout warn">
+        <span class="title">⚠️ 만약 오류가 보인다면</span>
+        빨간 글씨나 <span class="kbd">error</span> 라는 단어가 보이면 작업이 실패한 것입니다. 당황하지 말고 로그의 <b>맨 마지막 줄</b>을 읽어보세요. 대부분 "무엇이 없다/설정이 안 됐다"는 문구가 원인을 알려줍니다. 아래 <a href="#faq">자주 묻는 질문</a>에서 비슷한 상황을 찾아보세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="step" id="step7">
+    <div class="step-head">
+      <div class="num">07</div>
+      <h2>미리보기 화면 확인하기
+        <small>완성하기 전에 실제 재생 모습을 눈으로 확인해요</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p><span class="btn-tag">미리보기 (dev)</span> 버튼을 누르면 새 주소(보통 <span class="kbd">localhost:3002</span>)가 열리면서, 지금까지 만든 영상을 타임라인과 함께 재생해볼 수 있는 화면이 나타납니다.</p>
+      <figure class="shot">
+        <img src="guide-images/step7-preview-intro.png" alt="미리보기 화면 - 브랜딩 인트로 장면과 타임라인">
+        <figcaption>미리보기 화면: 재생 버튼(▶)을 누르면 영상이 재생되고, 아래 타임라인에서 배경음악(Bgm)과 내레이션(Narration) 파형을 볼 수 있어요</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="guide-images/step8-preview-scene1.png" alt="미리보기 화면 - 장면 1 재생 중인 모습">
+        <figcaption>미리보기 화면: 실제 장면(예: "라임프렌즈와 함께 간편한 쇼츠 제작")이 자막과 함께 재생되는 모습</figcaption>
+      </figure>
+      <ul>
+        <li>화면 아래 <b>재생(▶) 버튼</b>을 눌러 처음부터 끝까지 재생해보세요.</li>
+        <li>타임라인 막대를 클릭하면 원하는 장면으로 바로 이동할 수 있어요.</li>
+        <li>자막 위치나 타이밍이 어색하면, 다시 <a href="#step3">03단계</a>로 돌아가 문구를 수정하고 저장한 뒤 새로고침해보세요.</li>
+      </ul>
+      <div class="callout tip">
+        <span class="title">💡 팁</span>
+        미리보기는 스튜디오 화면(3100)과는 <b>별개의 창</b>이에요. 미리보기 탭만 닫아도 원래 스튜디오 작업에는 아무 영향이 없습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="step" id="step8">
+    <div class="step-head">
+      <div class="num">08</div>
+      <h2>완성 영상 확인하기
+        <small>드디어 진짜 영상 파일(mp4)이 만들어졌어요!</small>
+      </h2>
+    </div>
+    <div class="body">
+      <p><span class="btn-tag">MP4 렌더</span> 로그에 "완료"가 뜨면, 그 위에 파란색 링크(예: <span class="kbd">013-sns-shorts-v1.mp4</span>)가 나타납니다. 이 링크를 클릭하면 완성된 영상을 바로 브라우저에서 재생해볼 수 있어요.</p>
+      <figure class="shot">
+        <img src="guide-images/step10-final-video.png" alt="완성된 mp4 영상이 브라우저에서 재생되는 화면">
+        <figcaption>완성된 영상: 브라우저 기본 재생기로 바로 재생·다운로드할 수 있습니다</figcaption>
+      </figure>
+      <p>완성된 파일은 실제로 컴퓨터의 아래 위치에 저장돼 있어요.</p>
+      <pre class="code">shorts-pipeline/04_outputs/[프로젝트ID]-v1.mp4</pre>
+      <div class="callout tip">
+        <span class="title">💡 팁</span>
+        같은 프로젝트를 다시 렌더하면 파일 이름이 <span class="kbd">v1 → v2 → v3</span> 순서로 자동으로 늘어나요. 이전 결과물을 실수로 덮어쓸 걱정은 하지 않아도 됩니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 요약 -->
+  <section class="step" id="summary">
+    <div class="step-head">
+      <div class="num">09</div>
+      <h2>전체 순서 한눈에 보기</h2>
+    </div>
+    <div class="body">
+      <div class="flow-diagram">
+        <span class="box">주제·대상·메시지 입력</span><span class="sep">→</span>
+        <span class="box">장면 추천 / 편집</span><span class="sep">→</span>
+        <span class="box">프로젝트 저장</span><span class="sep">→</span>
+        <span class="box">배경 이미지 업로드</span><span class="sep">→</span>
+        <span class="box">TTS(음성) 생성</span><span class="sep">→</span>
+        <span class="box">검수(check)</span><span class="sep">→</span>
+        <span class="box">미리보기(선택)</span><span class="sep">→</span>
+        <span class="box">MP4 렌더</span><span class="sep">→</span>
+        <span class="box">완성 🎬</span>
+      </div>
+      <p>이 순서만 기억해두면, 다음 영상을 만들 때는 훨씬 빠르게 작업할 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- 10 FAQ -->
+  <section class="step" id="faq">
+    <div class="step-head">
+      <div class="num">10</div>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="body">
+      <details class="faq">
+        <summary>localhost:3100 주소가 안 열려요.</summary>
+        <p>스튜디오 서버가 꺼져있는 상태예요. <a href="#start">00단계</a>로 돌아가 <span class="kbd">cd studio</span> → <span class="kbd">npm run dev</span> 를 다시 실행해주세요.</p>
+      </details>
+      <details class="faq">
+        <summary>장면 추천을 눌렀는데 AI가 아니라 똑같은 문구만 나와요.</summary>
+        <p>정상입니다. OpenAI 연동 키가 설정되어 있지 않으면 미리 준비된 기본 문구가 대신 채워져요. 그대로 사용하거나, 장면 카드에서 직접 문구를 수정하면 됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>Higgsfield 버튼이 회색으로 눌리지 않아요.</summary>
+        <p>먼저 프로젝트를 열거나 <span class="btn-tag">프로젝트 생성 / 저장</span>을 한 번 눌러야 버튼이 활성화됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>Higgsfield 이미지/영상 생성 중 크레딧 오류가 나요.</summary>
+        <p>Higgsfield 계정의 크레딧이 부족한 상태예요. 계정에서 크레딧을 충전한 뒤 버튼을 다시 눌러주세요.</p>
+      </details>
+      <details class="faq">
+        <summary>대본(문구)을 수정했는데 목소리에는 예전 내용이 나와요.</summary>
+        <p>문구를 바꾼 뒤에는 저장만으로는 부족해요. <span class="btn-tag">TTS 생성</span> 버튼을 다시 눌러야 새 문장으로 목소리가 다시 만들어집니다.</p>
+      </details>
+      <details class="faq">
+        <summary>MP4 렌더가 실패했어요.</summary>
+        <p>렌더하기 전에 <span class="btn-tag">검수 (check)</span> 버튼을 먼저 눌러 오류가 없는지 확인해보세요. 로그의 마지막 줄에 실패 원인이 적혀 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>영상 배경(AI 영상)을 만들었는데 화면에는 정지된 사진만 보여요.</summary>
+        <p>영상 배경을 만든 뒤에는 반드시 <a href="#step3"><span class="btn-tag">프로젝트 생성 / 저장</span></a> 버튼을 한 번 더 눌러야 영상이 화면에 실제로 적용됩니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 11 용어 -->
+  <section class="step" id="glossary">
+    <div class="step-head">
+      <div class="num">11</div>
+      <h2>처음 보는 용어 설명</h2>
+    </div>
+    <div class="body">
+      <dl class="glossary">
+        <dt>TTS (Text to Speech)</dt>
+        <dd>글자로 쓴 문장을 사람 목소리처럼 읽어주는 기술이에요. 성우를 따로 섭외하지 않아도 자동으로 내레이션이 만들어집니다.</dd>
+
+        <dt>BGM</dt>
+        <dd>영상에 깔리는 배경 음악(Background Music)의 줄임말이에요.</dd>
+
+        <dt>Higgsfield</dt>
+        <dd>문장을 바탕으로 어울리는 이미지나 짧은 영상을 자동으로 그려주는 AI 서비스 이름이에요.</dd>
+
+        <dt>렌더 (Render)</dt>
+        <dd>자막·이미지·음성·음악처럼 따로따로 있던 재료들을 하나의 완성된 영상 파일(mp4)로 합치는 최종 작업을 말해요.</dd>
+
+        <dt>프로젝트 / 프로젝트 ID</dt>
+        <dd>내가 만들고 있는 영상 하나를 부르는 이름이자, 관련 파일들이 저장되는 폴더 이름이에요.</dd>
+
+        <dt>미리보기 (dev 서버)</dt>
+        <dd>완성(렌더)하기 전에, 지금까지 작업한 내용이 실제로 어떻게 재생되는지 미리 볼 수 있는 임시 화면이에요.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    라임프렌즈 쇼츠 스튜디오 사용 가이드 · 더 자세한 기술 문서는
+    <a href="03_STUDIO_GUIDE.md">03_STUDIO_GUIDE.md</a> 를 참고하세요.
+  </footer>
+</div>
+
+<a href="#top" class="top-link" title="맨 위로">↑</a>
+
+</body>
+</html>
